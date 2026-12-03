@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 
 /**
  * An <img> that never leaves a broken icon: on error it tries `fallbackSrc`,
@@ -25,6 +25,11 @@ export function Photo({
 }) {
   const [current, setCurrent] = useState(src)
   const [failed, setFailed] = useState(false)
+
+  useEffect(() => {
+    setCurrent(src)
+    setFailed(false)
+  }, [src])
 
   if (failed) return <span role="img" aria-label={alt} className={className} />
 

@@ -43,6 +43,7 @@ export default function LocationsPage() {
                 <article className="overflow-hidden rounded-2xl border border-forest/10 bg-white shadow-sm transition-shadow duration-200 hover:shadow-md">
                   <div className="overflow-hidden bg-forest/10">
                     <Photo
+                      key={loc.image}
                       src={loc.image}
                       alt={loc.alt}
                       fallbackSrc={images.pageHeroDefault}
