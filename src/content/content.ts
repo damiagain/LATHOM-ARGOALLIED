@@ -878,16 +878,16 @@ export const locationsPageData = {
   intro: 'Lathom Agroallied Limited currently operates from two locations in Nigeria:',
   locations: [
     {
-      name: 'Ikorodu, Lagos State',
-      description: 'Our operational base supporting our agricultural and processing activities.',
+      name: 'Igbo-Etche, Rivers State',
+      description: 'Our main operational base supporting our agricultural and processing activities.',
       image: images.services.cassava,
-      alt: 'Lathom agricultural and processing operational base in Ikorodu, Lagos State',
+      alt: 'Lathom main agricultural and processing operational base in Igbo-Etche, Rivers State',
     },
     {
-      name: 'Igbo-Etche',
+      name: 'Ikorodu, Lagos State',
       description: 'Our additional operational location supporting our agricultural activities.',
       image: '/images/about-who.jpg',
-      alt: 'Lathom operational location in Igbo-Etche',
+      alt: 'Lathom operational location in Ikorodu, Lagos State',
     },
   ],
   closing:
@@ -931,8 +931,8 @@ export const contactPageData = {
   company: {
     name: 'Lathom Agroallied Limited',
     locations: [
+      'Igbo-Etche, Rivers State, Nigeria',
       'Ikorodu, Lagos State, Nigeria',
-      'Igbo-Etche (state to be confirmed)',
     ],
   },
   faqHeading: 'Frequently Asked Questions',
@@ -963,7 +963,7 @@ export const contactPageData = {
     },
     {
       q: 'Where is Lathom located?',
-      a: 'We currently operate from Ikorodu, Lagos State and Igbo-Etche.',
+      a: 'We currently operate from Igbo-Etche, Rivers State and Ikorodu, Lagos State.',
     },
     {
       q: 'How can I partner with Lathom?',

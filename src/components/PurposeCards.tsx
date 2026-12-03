@@ -1,7 +1,7 @@
 'use client'
 
-import React, { useState } from 'react'
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import React, { useEffect, useRef, useState } from 'react'
+import { AnimatePresence, motion, useInView, useReducedMotion } from 'framer-motion'
 import { Eye, Target, Plus, X } from 'lucide-react'
 
 import { Reveal } from './Reveal'
@@ -26,6 +26,8 @@ export function PurposeCards({ revealed = 'none' }: { revealed?: string }) {
 
 function PurposeCard({ which, initiallyOpen }: { which: Which; initiallyOpen: boolean }) {
   const [open, setOpen] = useState(initiallyOpen)
+  const cardRef = useRef<HTMLButtonElement>(null)
+  const isInView = useInView(cardRef, { once: true, amount: 0.45 })
   const reduce = useReducedMotion()
 
   const data = home.purpose[which]
@@ -34,6 +36,12 @@ function PurposeCard({ which, initiallyOpen }: { which: Which; initiallyOpen: bo
   const panelId = `${which}-detail`
 
   const canHover = () => typeof window !== 'undefined' && window.matchMedia('(hover: hover) and (pointer: fine)').matches
+
+  useEffect(() => {
+    if (isInView && !canHover()) {
+      setOpen(true)
+    }
+  }, [isInView])
 
   const slide = reduce
     ? { initial: { opacity: 0 }, animate: { opacity: 1 }, exit: { opacity: 0 } }
@@ -45,6 +53,7 @@ function PurposeCard({ which, initiallyOpen }: { which: Which; initiallyOpen: bo
 
   return (
     <button
+      ref={cardRef}
       type="button"
       aria-expanded={open}
       aria-controls={panelId}
